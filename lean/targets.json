@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9006d982497b8c1ca12f1d191f4389edc52257316d4de018fb313d405b3d2c68",
-      "source": {
-        "revision": "8c7b8779a0044de1923d5fc0aa4880ceaedc64ab",
-        "path": "README.md",
-        "sha256": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e",
-        "authors": [
-          "Paul Erdős",
-          "Underwood Dudley"
-        ],
-        "locator": "Er83, printed page 296, the paragraph beginning “Denote by,” final sentence beginning “Very likely.” The preceding Hardy–Ramanujan paragraph fixes the representation convention.",
-        "prior_credit": "Erdős and Dudley credit Mordell with unboundedness and Mahler with a lower bound along an infinite sequence. T. F. Bloom’s index credits Cameron L. Stewart with improving that lower bound. The Formal Conjectures project supplies the equivalent asymptotic statement."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist a nonnegative integer $C$ and a real constant $K>0$ such that the following bound holds for every integer $n\\ge2$?\n\n$$R(n)\\le K(\\log n)^C.$$\n\nThe Erdős Problems database records the conjecture as open in its status entry dated 31 August 2025. The original passage reads\n\n> Denote by $f_3^{(2)}(n)$ the number of solutions of $n=x^3+y^3$. Mordell proved that $\\limsup_{n\\to\\infty} f_3^{(2)}(n)=\\infty$ and Mahler [23] proved that $f_3^{(2)}(n)>(\\log n)^{1/4}$ for infinitely many $n$. As far as I know there is no nontrivial upper bound known for $f_3^{(2)}(n)$. Very likely $f_3^{(2)}(n)<c_1(\\log n)^{c_2}$ for all $n$, if $c_1$ and $c_2$ are sufficiently large absolute constants.",
@@ -36,7 +23,44 @@
           "title": "埃尔德什关于两个正立方数之和表示数的多对数上界猜想（第 829 题）",
           "value": "形式化明确规定怎样计算一个整数的正立方和表示数，并要求所有输入共用同一组上界常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "R(1)=0，R(2)=1，R(3)=0，R(1729)=2。排除 n=1 是处理原文严格界和正指数的零对数端点。",
+        "correspondence": {
+          "conclusion": "存在一组对所有这些输入共用的常数，使无序正立方表示数不超过自然对数的固定幂乘以该系数。",
+          "correspondence": "严格界和弱界在 log n>0 时靠增大常数等价。任意固定实指数可在大 n 处向上取整，有限遗漏输入可吸收进 K。",
+          "definitions": "冻结稿的正根排序对与 Lean 有限区间积的筛选计数逐点一致。1729 的段落支持排除负根及交换只计一次。对是否计零根的约定，每个 n 的计数差至多一。",
+          "hypotheses": "输入为至少二的整数，在 Lean 由自然数及 2 ≤ n 表示。系数取正实数，指数取非负整数。",
+          "reviewer": "site-review-9je1vyfmLAZ3nLCUwxylRQK0tUoJyYeyw5wiCHRLQCI",
+          "scope": "覆盖原文关于增长上界的完整真假问题，包含计数、统一量词和起点的正规化。对原刊句子逐字代入 n=1 会产生 0<0。",
+          "source_statement": "Er83 原刊印刷第 296 页，PDF 第 5 页，“Denote by”段最后一句。“Very likely”提出绝对常数的固定对数幂上界。"
+        },
+        "dependencies": "有限集计数和实数对数由固定 Lean 的 Mathlib 导入提供。上游只作渐近表述的对照。正式 elaboration 和目标准入以题仓 CI 回执为准。",
+        "domains": "根为正自然数，计数为自然数，比较在实数域。正整数根和正整数立方之间有唯一对应。",
+        "evidence": {
+          "audit_sha256": "94b60b149c51ffdb8f15445055b6442b2cc7dfb5cebb0675a77586453488fb33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3689cd598e90d29aa3aebf95898d07f01ead286ba51c2a8a5e07757375a679ca"
+        },
+        "nonvacuity": "n≥2 的范围无穷，计数存在非零实例并且已有无界性文献。两个存在量词要求同一组常数覆盖全域。",
+        "preparer": "site-publication-8c7b8779a0044de1923d5fc0aa4880ceaedc64ab",
+        "reviewer": "site-review-9je1vyfmLAZ3nLCUwxylRQK0tUoJyYeyw5wiCHRLQCI",
+        "source_sha256": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e",
+        "target_digest": "9006d982497b8c1ca12f1d191f4389edc52257316d4de018fb313d405b3d2c68"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Underwood Dudley"
+        ],
+        "locator": "Er83, printed page 296, the paragraph beginning “Denote by,” final sentence beginning “Very likely.” The preceding Hardy–Ramanujan paragraph fixes the representation convention.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Dudley credit Mordell with unboundedness and Mahler with a lower bound along an infinite sequence. T. F. Bloom’s index credits Cameron L. Stewart with improving that lower bound. The Formal Conjectures project supplies the equivalent asymptotic statement.",
+        "revision": "8c7b8779a0044de1923d5fc0aa4880ceaedc64ab",
+        "sha256": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e"
+      },
+      "state": "ready",
+      "target_digest": "9006d982497b8c1ca12f1d191f4389edc52257316d4de018fb313d405b3d2c68"
     }
   }
 }

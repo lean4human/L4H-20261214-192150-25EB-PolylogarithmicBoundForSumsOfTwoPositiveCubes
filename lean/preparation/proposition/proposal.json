@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $R(n)$ count the representations of $n$ as a sum of two positive integer cubes, with the two summands counted without order.",
+      "id": "positive-representations",
+      "lean_fragment": "let count (n : ℕ) : ℕ :=\n    (((Finset.Icc 1 n).product (Finset.Icc 1 n)).filter\n      (fun p => p.1 ≤ p.2 ∧ p.1 ^ 3 + p.2 ^ 3 = n)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R(n)=\\#\\{(x,y)\\in\\mathbb{Z}_{>0}^2\\mid x\\le y,\\ x^3+y^3=n\\}.$$",
+      "id": "unordered-cube-equation",
+      "lean_fragment": "(((Finset.Icc 1 n).product (Finset.Icc 1 n)).filter\n      (fun p => p.1 ≤ p.2 ∧ p.1 ^ 3 + p.2 ^ 3 = n)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a nonnegative integer $C$ and a real constant $K>0$",
+      "id": "uniform-constants",
+      "lean_fragment": "∃ C : ℕ, ∃ K : ℝ, 0 < K ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n\\ge2$?",
+      "id": "every-integer-from-two",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R(n)\\le K(\\log n)^C.$$",
+      "id": "logarithmic-upper-bound",
+      "lean_fragment": "(count n : ℝ) ≤ K * (Real.log (n : ℝ)) ^ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Very likely $f_3^{(2)}(n)<c_1(\\log n)^{c_2}$ for all $n$, if $c_1$ and $c_2$ are sufficiently large absolute constants.",
+      "id": "original-strict-bound",
+      "lean_fragment": "  ∃ C : ℕ, ∃ K : ℝ, 0 < K ∧\n    ∀ n : ℕ, 2 ≤ n →\n      (count n : ℝ) ≤ K * (Real.log (n : ℝ)) ^ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c7b8779a0044de1923d5fc0aa4880ceaedc64ab",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement counts unordered positive cube representations by sorting the two roots and keeping every pair that satisfies the cube equation. It makes the fixed exponent, the positive coefficient and the range of inputs explicit.",
+      "credit": "Paul Erdős proposed the conjecture in a 1983 paper with Underwood Dudley. The paper credits Mordell with unboundedness and Mahler with a lower bound along infinitely many inputs. Bloom’s index attributes a stronger lower bound to Cameron L. Stewart.",
+      "motivation": "Some positive integers have many representations as sums of two positive cubes. The conjecture asks whether a single fixed power of the logarithm controls the count for every input.",
+      "statement": "Do there exist a nonnegative integer $C$ and a real constant $K>0$ such that the following bound holds for every integer $n\\ge2$?\n\n$$R(n)\\le K(\\log n)^C.$$\n\nThe Erdős Problems database records the conjecture as open in its status entry dated 31 August 2025. The original passage reads\n\n> Denote by $f_3^{(2)}(n)$ the number of solutions of $n=x^3+y^3$. Mordell proved that $\\limsup_{n\\to\\infty} f_3^{(2)}(n)=\\infty$ and Mahler [23] proved that $f_3^{(2)}(n)>(\\log n)^{1/4}$ for infinitely many $n$. As far as I know there is no nontrivial upper bound known for $f_3^{(2)}(n)$. Very likely $f_3^{(2)}(n)<c_1(\\log n)^{c_2}$ for all $n$, if $c_1$ and $c_2$ are sufficiently large absolute constants.",
+      "title": "Erdős Problem 829 on a polylogarithmic bound for sums of two positive cubes"
+    },
+    "zh": {
+      "contribution": "Lean 按顺序筛选满足立方和等式的正根对，使交换加数只计一次。命题明确写出固定指数、正实系数和上界适用的整数范围。",
+      "credit": "保罗·埃尔德什在与安德伍德·达德利合著的 1983 年论文中提出此猜想。原刊将无界性归功于莫德尔，将无穷多个输入上的下界归功于马勒。布卢姆的索引将更强的下界归功于卡梅伦·斯图尔特。",
+      "motivation": "同一个正整数可能有很多种正立方和表示。这个猜想问，能否用一个固定的对数幂统一控制所有输入的表示数。",
+      "statement": "是否存在非负整数 $C$ 和实常数 $K>0$，使得对每个整数 $n\\ge2$，都有以下上界？\n\n$$R(n)\\le K(\\log n)^C.$$\n\n埃尔德什问题数据库的状态条目于 2025 年 8 月 31 日将此猜想记为开放。原刊原文如下。\n\n> Denote by $f_3^{(2)}(n)$ the number of solutions of $n=x^3+y^3$. Mordell proved that $\\limsup_{n\\to\\infty} f_3^{(2)}(n)=\\infty$ and Mahler [23] proved that $f_3^{(2)}(n)>(\\log n)^{1/4}$ for infinitely many $n$. As far as I know there is no nontrivial upper bound known for $f_3^{(2)}(n)$. Very likely $f_3^{(2)}(n)<c_1(\\log n)^{c_2}$ for all $n$, if $c_1$ and $c_2$ are sufficiently large absolute constants.",
+      "title": "埃尔德什关于两个正立方数之和表示数的多对数上界猜想（第 829 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-192150-25EB-PolylogarithmicBoundForSumsOfTwoPositiveCubes",
+  "review_scope": {
+    "boundary_cases": "R(1)=0，R(2)=1，R(3)=0，R(1729)=2。排除 n=1 是处理原文严格界和正指数的零对数端点。",
+    "correspondence": {
+      "conclusion": "存在一组对所有这些输入共用的常数，使无序正立方表示数不超过自然对数的固定幂乘以该系数。",
+      "correspondence": "严格界和弱界在 log n>0 时靠增大常数等价。任意固定实指数可在大 n 处向上取整，有限遗漏输入可吸收进 K。",
+      "definitions": "冻结稿的正根排序对与 Lean 有限区间积的筛选计数逐点一致。1729 的段落支持排除负根及交换只计一次。对是否计零根的约定，每个 n 的计数差至多一。",
+      "hypotheses": "输入为至少二的整数，在 Lean 由自然数及 2 ≤ n 表示。系数取正实数，指数取非负整数。",
+      "reviewer": "site-review-9je1vyfmLAZ3nLCUwxylRQK0tUoJyYeyw5wiCHRLQCI",
+      "scope": "覆盖原文关于增长上界的完整真假问题，包含计数、统一量词和起点的正规化。对原刊句子逐字代入 n=1 会产生 0<0。",
+      "source_statement": "Er83 原刊印刷第 296 页，PDF 第 5 页，“Denote by”段最后一句。“Very likely”提出绝对常数的固定对数幂上界。"
+    },
+    "dependencies": "有限集计数和实数对数由固定 Lean 的 Mathlib 导入提供。上游只作渐近表述的对照。正式 elaboration 和目标准入以题仓 CI 回执为准。",
+    "domains": "根为正自然数，计数为自然数，比较在实数域。正整数根和正整数立方之间有唯一对应。",
+    "nonvacuity": "n≥2 的范围无穷，计数存在非零实例并且已有无界性文献。两个存在量词要求同一组常数覆盖全域。",
+    "preparer": "site-publication-8c7b8779a0044de1923d5fc0aa4880ceaedc64ab",
+    "reviewer": "site-review-9je1vyfmLAZ3nLCUwxylRQK0tUoJyYeyw5wiCHRLQCI",
+    "source_sha256": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e",
+    "target_digest": "9006d982497b8c1ca12f1d191f4389edc52257316d4de018fb313d405b3d2c68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Underwood Dudley"
+    ],
+    "locator": "Er83, printed page 296, the paragraph beginning “Denote by,” final sentence beginning “Very likely.” The preceding Hardy–Ramanujan paragraph fixes the representation convention.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Dudley credit Mordell with unboundedness and Mahler with a lower bound along an infinite sequence. T. F. Bloom’s index credits Cameron L. Stewart with improving that lower bound. The Formal Conjectures project supplies the equivalent asymptotic statement.",
+    "revision": "8c7b8779a0044de1923d5fc0aa4880ceaedc64ab",
+    "sha256": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e"
+  },
+  "source_digest": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e",
+  "sources": {
+    "README.md": {
+      "sha256": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let count (n : ℕ) : ℕ :=\n    (((Finset.Icc 1 n).product (Finset.Icc 1 n)).filter\n      (fun p => p.1 ≤ p.2 ∧ p.1 ^ 3 + p.2 ^ 3 = n)).card\n  ∃ C : ℕ, ∃ K : ℝ, 0 < K ∧\n    ∀ n : ℕ, 2 ≤ n →\n      (count n : ℝ) ≤ K * (Real.log (n : ℝ)) ^ C\n",
+    "state": "preparing",
+    "target_digest": "9006d982497b8c1ca12f1d191f4389edc52257316d4de018fb313d405b3d2c68"
+  },
+  "target_id": "proposition"
+}

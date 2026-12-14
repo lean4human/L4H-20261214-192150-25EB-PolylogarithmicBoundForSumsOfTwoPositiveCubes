@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一没有两个正立方表示，二恰有对 (1,1)。区间端点 1 和 n 包含在候选域中，空筛选的基数为零。",
+      "clause": "positive-representations",
+      "conclusion": "对积集筛选后取基数得到 R(n)。交换根的顺序归到同一个排序对，两个相同的加数仍构成一个表示。",
+      "definitions": "两个 Finset.Icc 1 n 的笛卡儿积枚举正整数根。若正根 x 和 y 的立方之和等于 n，则 x≤x³≤n，y 同理，因此截断不遗漏。",
+      "dependencies": "数学对应依赖正整数上的立方单调性、x≤x³、有限区间及有限集合基数。目标由固定文件的 Mathlib 导入提供这些构造。",
+      "hypotheses": "候选根均为正自然数，必须满足立方和等式。由于正整数立方严格递增，计数立方根对等同于计数立方数对。",
+      "nonvacuity": "正立方表示确实存在，例如二的表示 (1,1) 和 1729 的两种表示。计数定义也适用于没有表示的 n。",
+      "quantifiers": "每个给定的正整数 n 各计算一次表示数。Lean 对所有自然数定义内部计数，并在上界量词内限制 n 至少为二。",
+      "scope_and_credit": "原刊第 296 页的 Hardy–Ramanujan 段按交换不另计理解 1729，所引 Mahler 定理 6 明确使用正根。若计零根，每个正 n 至多添一个无序表示，故同一增长问题保留。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1729 的正根排序对为 (1,12) 和 (9,10)。原刊最小性的叙述也支持正根读法，例如带负根时 91=3³+4³=6³+(-5)³。",
+      "clause": "unordered-cube-equation",
+      "conclusion": "排序从每个交换轨道选唯一代表，异根对计一次，等根对也计一次。固定 Lean 的 count 与题面 R 逐点相等。",
+      "definitions": "根的顺序由 p.1≤p.2 确定，p.1³+p.2³=n 精确筛出表示，Finset.card 给出有限集合基数。",
+      "dependencies": "用正整数上立方的单射性在根对与立方数对之间换算。用交换归一化比较有序卷积时，每个代表最多对应两个正根对。",
+      "hypotheses": "每个候选对的两个坐标仅来自闭区间 [1,n]。命题同时检查排序和等式，无互异或互素假设。",
+      "nonvacuity": "两个筛选条件在 n=1729 下会留下两个不同代表。n=2 的等根对说明排序条件用弱不等号。",
+      "quantifiers": "固定 n 后，x 和 y 取遍全部满足两个筛选条件的正整数根。区间上界来自等式本身。",
+      "scope_and_credit": "定义与 Er83 第 296 页的计数约定相符。Formal Conjectures 另用含零的有序卷积，可借至多两倍及两个额外零坐标项换算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 C=0，右侧恒为 K。Mordell 的无界性排除该特例，存在量词仍可取较大的指数。",
+      "clause": "uniform-constants",
+      "conclusion": "同一组常数适用于所有受量词约束的 n。改变有限个起始值或把实指数向上取整，仍可选取这样的统一常数。",
+      "definitions": "Lean 的 ℕ 含零，对应非负整数指数。K 取实数，正性由合取式的第一项给出。",
+      "dependencies": "使用 log n 在足够大的 n 至少为一，于是向上取整指数可取更大的右侧。其余有正对数的有限输入由增大 K 覆盖。",
+      "hypotheses": "K 必须严格为正。C 可取零并允许更大的整数，原刊允许选择充分大的绝对常数。",
+      "nonvacuity": "候选指数和系数的类型均非空。上界内容来自必须由同一组选值控制无限多个 n。",
+      "quantifiers": "先存在一个自然数指数 C，再存在一个实常数 K，二者均在所有 n 的全称量词之前。",
+      "scope_and_credit": "Er83 第 296 页末句把 c₁、c₂ 称为绝对常数。正文的自然数指数和正实系数是等价的形式化选择。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 是首个适用输入，对数正且 R(2)=1。n=1 的计数为零，但原刊正指数的严格关系逐字代入会写成 0<0。",
+      "clause": "every-integer-from-two",
+      "conclusion": "上界在从二开始的整个整数域上成立。若已给出最终成立的界，可由有限多个比值的最大值补齐起点。",
+      "definitions": "n≥2 的整数与 n≥2 的自然数正好对应。门槛也保证实数自然对数严格为正。",
+      "dependencies": "有限补齐依赖每个遗漏输入的计数有限和对数幂为正。原刊的对数幂采用通常的大 n 解释，逐字的 n=1 端点需要正规化。",
+      "hypotheses": "每次应用只要求 n≥2。目标无需先假设 n 有表示，也不要求把 n 取自某个序列。",
+      "nonvacuity": "从二起含无限多个输入且二已有一个表示。零计数也有定义，例如 n=3 时 R(3)=0。",
+      "quantifiers": "K 和 C 固定后，每个 n 都要满足上界。Lean 对自然数全称量化，并把门槛写为蕴涵的前件。",
+      "scope_and_credit": "冻结稿第 23 和 55 行明示正对数门槛。相对 Er83 的 for all n，这保留通常的增长问题并排除逐字端点瑕疵。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "严格化在最小适用输入二处同样有效。n=1 的严格端点不能靠放大系数修复，因为正指数下乘数为零。",
+      "clause": "logarithmic-upper-bound",
+      "conclusion": "原刊的严格上界立即推出弱上界。给定弱上界，把 K 改成 2K 就得到严格上界。",
+      "definitions": "计数及输入用 Lean 强制转换到 ℝ。Real.log 是自然对数，乘方指数是前文选取的 C。",
+      "dependencies": "严格化依赖右侧严格为正。任意固定且大于一的对数底只带来可吸收到 K 的常数倍，有限补齐连接大 O 表述。",
+      "hypotheses": "由于 n≥2，log n>0，因而对任何允许的 C 均有 (log n)^C>0。K>0 也由上层合取要求。",
+      "nonvacuity": "上界约束实际为正的表示数。例如 1729 必须满足 2≤K(log 1729)^C。这仍是一条覆盖所有输入的开放猜想。",
+      "quantifiers": "这一关系是对每个 n≥2 的结论。前置存在量词选择固定的正实系数和自然数指数。",
+      "scope_and_credit": "原刊第 296 页末句提出固定对数幂上界。Bloom 和 Formal Conjectures 给出等价的渐近表述，已登记下界文献提供背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 的对数为零，按正指数严格代入为 0<0。从 n=2 起可对每个遗漏的有限输入补齐右侧。",
+      "clause": "original-strict-bound",
+      "conclusion": "严格界和弱界在正对数域上通过放大正系数互推。固定实指数可在尾部上取整，再调系数覆盖其余输入。",
+      "definitions": "原刊用 f₃⁽²⁾(n) 表达立方和表示数。Lean 的有限排序对计数实现正立方、交换只计一次的版本。",
+      "dependencies": "等价论证用对数在 n≥2 时为正，在足够大的 n 至少为一，以及有限集的计数和最大值。",
+      "hypotheses": "原刊允许充分大的正系数与指数。Lean 指数取非负整数，系数取正实数，比较时要求对数为正。",
+      "nonvacuity": "原刊的未知性涉及所有输入的增长，已有无穷多个 n 的下界。固定上界在许多正计数输入上有实际约束。",
+      "quantifiers": "原刊的绝对常数独立于 n。Lean 同样先选常数，再对从二起的每个 n 约束计数。",
+      "scope_and_credit": "固定题面重现 Er83 第 296 页末句。第 292 页第一人称约定支持把猜想归给 Erdős，文章署名仍包括 Dudley。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3689cd598e90d29aa3aebf95898d07f01ead286ba51c2a8a5e07757375a679ca",
+  "repository": "lean4human/L4H-20261214-192150-25EB-PolylogarithmicBoundForSumsOfTwoPositiveCubes",
+  "reviewer_operation": "site-review-9je1vyfmLAZ3nLCUwxylRQK0tUoJyYeyw5wiCHRLQCI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊印刷第 296 页最后一句只问是否存在固定对数幂的统一上界。固定 Lean 对同一正立方表示数写出完整的存在及全称量词。零根约定只改变至多一个无序表示，可由统一系数吸收。原刊严格上界推出弱界，弱界通过放大正系数恢复严格界。固定实指数可在对数至少为一时上取整，其余对数为正的有限输入由系数补齐。原文若逐字含 n=1，正指数下会出现严格的 0<0，冻结稿准确记录从第一个正对数输入起的增长问题。证明或否证冻结命题即可回答这一增长问题。Mordell、Mahler 和 E829 索引所报的 Stewart 下界覆盖无界性或无穷子序列，与足够高的固定对数幂上界相容。",
+  "source_digest": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e",
+  "target_id": "proposition"
+}
