@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "9006d982497b8c1ca12f1d191f4389edc52257316d4de018fb313d405b3d2c68",
       "source": {
-        "revision": "4a309d67a44fa42d75c1b6ffe29171bf55390837",
+        "revision": "8c7b8779a0044de1923d5fc0aa4880ceaedc64ab",
         "path": "README.md",
-        "sha256": "abaf6c9f8e7f37dac9a9f9c203d75cbdcb7e70ea568ae300d3d8d8f3f6fd7dc2",
+        "sha256": "fbedb4790bc22d107c53ebe9f98058388a5f3b01ee66e3911e0903836411342e",
         "authors": [
           "Paul Erdős",
           "Underwood Dudley"
