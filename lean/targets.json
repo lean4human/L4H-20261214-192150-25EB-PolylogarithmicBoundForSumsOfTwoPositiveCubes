@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-192150-25EB-PolylogarithmicBoundForSumsOfTwoPositiveCubes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9006d982497b8c1ca12f1d191f4389edc52257316d4de018fb313d405b3d2c68",
+      "source": {
+        "revision": "4a309d67a44fa42d75c1b6ffe29171bf55390837",
+        "path": "README.md",
+        "sha256": "abaf6c9f8e7f37dac9a9f9c203d75cbdcb7e70ea568ae300d3d8d8f3f6fd7dc2",
+        "authors": [
+          "Paul Erdős",
+          "Underwood Dudley"
+        ],
+        "locator": "Er83, printed page 296, the paragraph beginning “Denote by,” final sentence beginning “Very likely.” The preceding Hardy–Ramanujan paragraph fixes the representation convention.",
+        "prior_credit": "Erdős and Dudley credit Mordell with unboundedness and Mahler with a lower bound along an infinite sequence. T. F. Bloom’s index credits Cameron L. Stewart with improving that lower bound. The Formal Conjectures project supplies the equivalent asymptotic statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist a nonnegative integer $C$ and a real constant $K>0$ such that the following bound holds for every integer $n\\ge2$?\n\n$$R(n)\\le K(\\log n)^C.$$\n\nThe Erdős Problems database records the conjecture as open in its status entry dated 31 August 2025. The original passage reads\n\n> Denote by $f_3^{(2)}(n)$ the number of solutions of $n=x^3+y^3$. Mordell proved that $\\limsup_{n\\to\\infty} f_3^{(2)}(n)=\\infty$ and Mahler [23] proved that $f_3^{(2)}(n)>(\\log n)^{1/4}$ for infinitely many $n$. As far as I know there is no nontrivial upper bound known for $f_3^{(2)}(n)$. Very likely $f_3^{(2)}(n)<c_1(\\log n)^{c_2}$ for all $n$, if $c_1$ and $c_2$ are sufficiently large absolute constants.",
+          "title": "Erdős Problem 829 on a polylogarithmic bound for sums of two positive cubes",
+          "value": "This formalization fixes how representations of an integer as a sum of two positive cubes are counted. The same two constants must bound that count for every input."
+        },
+        "zh": {
+          "statement": "是否存在非负整数 $C$ 和实常数 $K>0$，使得对每个整数 $n\\ge2$，都有以下上界？\n\n$$R(n)\\le K(\\log n)^C.$$\n\n埃尔德什问题数据库的状态条目于 2025 年 8 月 31 日将此猜想记为开放。原刊原文如下。\n\n> Denote by $f_3^{(2)}(n)$ the number of solutions of $n=x^3+y^3$. Mordell proved that $\\limsup_{n\\to\\infty} f_3^{(2)}(n)=\\infty$ and Mahler [23] proved that $f_3^{(2)}(n)>(\\log n)^{1/4}$ for infinitely many $n$. As far as I know there is no nontrivial upper bound known for $f_3^{(2)}(n)$. Very likely $f_3^{(2)}(n)<c_1(\\log n)^{c_2}$ for all $n$, if $c_1$ and $c_2$ are sufficiently large absolute constants.",
+          "title": "埃尔德什关于两个正立方数之和表示数的多对数上界猜想（第 829 题）",
+          "value": "形式化明确规定怎样计算一个整数的正立方和表示数，并要求所有输入共用同一组上界常数。"
+        }
+      }
+    }
+  }
 }
